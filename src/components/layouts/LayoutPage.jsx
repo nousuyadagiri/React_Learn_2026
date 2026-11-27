@@ -8,6 +8,8 @@ import UseOptimisticPage from "../hooks/UseOptimistic/UseOptimisticPage";
 import ContextExample from "../context/ContextExample";
 import UseMemo from "../hooks/UseMemo/UseMemo";
 import UseCallback from "../hooks/UseCallback/UseCallback";
+import UseRefOne from "../hooks/UseRef/UseRefOne";
+import LazyLoading from "../lazyLoading/LazyLoading";
 
 const LayoutPage = () => {
   return (
@@ -24,7 +26,11 @@ const LayoutPage = () => {
         {/* <UseOptimisticPage /> */}
         {/* <ContextExample /> */}
         {/* <UseMemo /> */}
-        <UseCallback />
+        {/* <UseCallback /> */}
+        <UseRefOne />
+
+        {/* features */}
+        {/* <LazyLoading /> */}
       </div>
     </div>
   );

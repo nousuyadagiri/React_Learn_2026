@@ -1,5 +1,23 @@
 import React, { useMemo, useState } from "react";
 
+// #useMemo: is a React Hook that memoizes (caches) the result of a calculation so that React doesn't recompute it on every render unless its dependencies change.
+
+// Why do we need useMemo?
+
+// 1. Normally, whenever a component re-renders, everything inside it runs again.
+// If the component renders 100 times, is calculated 100 times. For small calculations this doesn't matter.
+
+// But imagine something expensive:
+
+// Sorting 10,000 users
+// Filtering a huge array
+// Complex mathematical calculations
+// Creating large objects
+
+// Doing those calculations every render wastes performance.
+
+// That's where useMemo helps.
+
 const UseMemo = () => {
   const [count, setCount] = useState(0);
   const [text, setText] = useState("");
@@ -41,8 +59,6 @@ const UseMemo = () => {
 
 export default UseMemo;
 
-
-
 // import React, { useMemo, useState } from "react";
 
 // const UseMemo = () => {
@@ -81,4 +97,3 @@ export default UseMemo;
 // };
 
 // export default UseMemo;
-

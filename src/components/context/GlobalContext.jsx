@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState } from "react";
 
+// creating context
 const GlobalContext = createContext();
 
 export const UserContextProvider = ({ children }) => {
@@ -17,7 +18,6 @@ export const UserContextProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
     return localStorage.getItem("isAuthenticated") === "true";
   });
-
 
   function signIn() {
     setIsLoading(true);
@@ -75,6 +75,7 @@ export const UserContextProvider = ({ children }) => {
   );
 };
 
+// custom hook
 export const useContextProvider = () => {
   const context = useContext(GlobalContext);
 

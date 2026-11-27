@@ -4,7 +4,7 @@ import Profile from "./components/pages/Profile";
 import Contact from "./components/pages/Contact";
 import SignIn from "./components/pages/auth/SignIn";
 import ProtectRoute from "./components/pages/auth/ProtectRoute";
-import LayoutPage from "./components/pages/LayoutPage";
+import LayoutPage from "./components/layouts/LayoutPage";
 
 function App() {
   return (

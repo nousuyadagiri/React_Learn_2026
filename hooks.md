@@ -630,3 +630,6 @@ if (isLoggedIn) {
 | useLayoutEffect | Runs before browser paint                 |
 | React.memo      | Prevents unnecessary component re-renders |
 | Custom Hook     | Reuses hook logic                         |
+
+
+

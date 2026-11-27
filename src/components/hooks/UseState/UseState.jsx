@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-
-
 // the most fundamental hooks. It adds a local relatives state variable to a functional component.
 
 const UseState = () => {
