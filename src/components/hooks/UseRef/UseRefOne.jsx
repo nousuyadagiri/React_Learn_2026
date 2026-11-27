@@ -51,8 +51,8 @@ import { useState, useEffect, useRef } from "react";
 
 const UseRefOne = () => {
   const [username, setUsername] = useState("");
-  const renderCount = useRef(1);
-  const inputRef = useRef();
+  const renderCount = useRef(null);
+  const inputRef = useRef(null);
 
   useEffect(() => {
     renderCount.current = renderCount.current + 1;

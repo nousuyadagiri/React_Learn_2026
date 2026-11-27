@@ -27,6 +27,7 @@ function search(value) {
   console.log("Searching:", value);
 }
 
+// logic to delay the search function execution until the user stops typing for a specified time (e.g., 500 milliseconds).
 function debounce(callBack, delay) {
   let timer;
 
