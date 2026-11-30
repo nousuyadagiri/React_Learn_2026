@@ -8,9 +8,9 @@ import { AuthProvider } from "./components/context/AuthProvider.jsx";
 createRoot(document.getElementById("root")).render(
   <>
     {/* <UserContextProvider> */}
-      <AuthProvider>
-        <App />
-      </AuthProvider>
+    <AuthProvider>
+      <App />
+    </AuthProvider>
     {/* </UserContextProvider> */}
   </>,
 );
