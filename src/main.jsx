@@ -1,22 +1,16 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App.jsx";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 import "./index.css";
-import { UserContextProvider } from "./components/context/GlobalContext.jsx";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { store } from "./components/redux/compo/Store.js";
-import { Provider } from "react-redux";
+import App from "./App.jsx";
+// import UserContextProvider from "./components/context/UserContextProvider.jsx";
+import { AuthProvider } from "./components/context/AuthProvider.jsx";
 
-const queryClient = new QueryClient();
-
-ReactDOM.createRoot(document.getElementById("root")).render(
+createRoot(document.getElementById("root")).render(
   <>
-    <UserContextProvider>
-      <QueryClientProvider client={queryClient}>
-        <Provider store={store}>
-          <App />
-        </Provider>
-      </QueryClientProvider>
-    </UserContextProvider>
+    {/* <UserContextProvider> */}
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    {/* </UserContextProvider> */}
   </>,
 );

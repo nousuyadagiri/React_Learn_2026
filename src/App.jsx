@@ -1,26 +1,38 @@
 import React from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Profile from "./components/pages/Profile";
+
+import Dashboard from "./components/pages/Dashboard";
+import SignUp from "./components/auth/SignUp";
+import SignIn from "./components/auth/SignIn";
+import AboutUs from "./components/pages/AboutUs";
 import Contact from "./components/pages/Contact";
-import SignIn from "./components/pages/auth/SignIn";
-import ProtectRoute from "./components/pages/auth/ProtectRoute";
-import LayoutPage from "./components/layouts/LayoutPage";
+import NotFound from "./components/pages/NotFound";
+import Layout from "../Layout";
+import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<SignIn />} />
+        {/* Public Routes */}
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="/signup" element={<SignUp />} />
+        <Route path="*" element={<NotFound />} />
 
-        <Route element={<ProtectRoute />}>
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/practice" element={<LayoutPage />} />
+        {/* Protected Routes */}
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <Layout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Dashboard />} />
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="about" element={<AboutUs />} />
+          <Route path="contact" element={<Contact />} />
         </Route>
-
-        {/* auth pages */}
-        <Route path="/login" element={<SignIn />} />
-        <Route path="*" element={<div>Page was not found 404</div>} />
       </Routes>
     </BrowserRouter>
   );
