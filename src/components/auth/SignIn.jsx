@@ -30,10 +30,10 @@ function SignIn() {
   };
 
   return (
-    <div className="min-h-dvh relative">
+    <div className="container mx-auto flex justify-center items-center min-h-screen">
       <form
         onSubmit={handleSubmit}
-        className="bg-slate-800 shadow-lg mt-10 mx-auto rounded-xl p-4 flex flex-col gap-5 max-w-lg"
+        className="bg-slate-800 shadow-lg rounded-xl p-4 flex flex-col gap-5 min-w-125!"
       >
         <h2 className="text-center text-xl font-semibold text-white">
           Sign In
