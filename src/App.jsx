@@ -2,6 +2,8 @@ import React from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import Dashboard from "./components/pages/Dashboard";
+import Explore from "./components/pages/Explore";
+import Tasks from "./components/pages/Tasks";
 import SignUp from "./components/auth/SignUp";
 import SignIn from "./components/auth/SignIn";
 import AboutUs from "./components/pages/AboutUs";
@@ -30,6 +32,8 @@ function App() {
         >
           <Route index element={<Dashboard />} />
           <Route path="dashboard" element={<Dashboard />} />
+          <Route path="explore" element={<Explore />} />
+          <Route path="tasks" element={<Tasks />} />
           <Route path="about" element={<AboutUs />} />
           <Route path="contact" element={<Contact />} />
         </Route>
