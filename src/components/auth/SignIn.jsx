@@ -48,9 +48,9 @@ function SignIn() {
       <div className="relative z-10 w-full max-w-md">
         {/* Brand Header */}
         <div className="flex flex-col items-center mb-8">
-          <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/30 mb-3">
-            <Sparkles className="h-6 w-6 text-white" />
-          </div>
+          {/* <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/30 mb-3"> */}
+            <img src="/images/nousu-logo.png" className="h-12 w-12 rounded-xl mb-3" />
+          {/* </div> */}
           <h1 className="text-2xl font-bold text-white">Welcome back</h1>
           <p className="text-sm text-zinc-400 mt-1">
             Sign in to access your Nousu workspace

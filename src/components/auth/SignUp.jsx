@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 function SignUp() {
-  const { user } = useAuth();
+  const { user, loading, setLoading } = useAuth();
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -23,7 +23,6 @@ function SignUp() {
     password: "",
   });
   const [showPassword, setShowPassword] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
 
@@ -35,21 +34,24 @@ function SignUp() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prevData) => ({ ...prevData, [name]: value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-    setSubmitting(true);
+    setLoading(true);
+
+    const payload = formData;
 
     try {
       const response = await fetch("https://dummyjson.com/users/add", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
 
+      // throwing an error if the response is not ok
       if (!response.ok) {
         throw new Error("Registration failed. Please try again.");
       }
@@ -61,7 +63,7 @@ function SignUp() {
     } catch (err) {
       setError(err.message || "Something went wrong.");
     } finally {
-      setSubmitting(false);
+      setLoading(false);
     }
   };
 
@@ -72,9 +74,9 @@ function SignUp() {
       <div className="relative z-10 w-full max-w-md">
         {/* Brand Header */}
         <div className="flex flex-col items-center mb-8">
-          <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/30 mb-3">
-            <Sparkles className="h-6 w-6 text-white" />
-          </div>
+          {/* <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/30 mb-3"> */}
+            <img src="/images/nousu-logo.png" className="h-12 w-12 rounded-xl mb-3" />
+          {/* </div> */}
           <h1 className="text-2xl font-bold text-white">Create an account</h1>
           <p className="text-sm text-zinc-400 mt-1">
             Join Nousu to manage your workspace
@@ -218,10 +220,10 @@ function SignUp() {
 
           <button
             type="submit"
-            disabled={submitting || success}
+            disabled={loading || success}
             className="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 disabled:opacity-50 transition-all text-white font-medium py-2.5 rounded-xl text-sm mt-1 shadow-lg shadow-indigo-500/25"
           >
-            {submitting ? "Creating Account..." : "Create Account"}
+            {loading ? "Creating Account..." : "Create Account"}
           </button>
 
           <p className="text-center text-sm text-zinc-400">
